@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iCourses — iManageWorks</title>
+<meta name="description" content="iManageWorks iCourses — 14+ practical career courses. Free for all iManageWorks platform subscribers. Topics: Sales, Growth, AI Tools, Blockchain, Content Creation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0A1628;--navy-mid:#132240;--accent:#F4A024;--accent-light:#FEF3DC;
+  --teal:#0D9E75;--teal-light:#E1F5EE;
+  --text:#1A2740;--muted:#6B7B93;--border:#E4EAF2;
+  --white:#FFFFFF;--off:#F8FAFC;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;border-bottom:1px solid rgba(244,160,36,0.15);}
+.nav-logo{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--white);text-decoration:none;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:14px;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);}
+.nav-cta{background:var(--accent);color:var(--navy)!important;font-weight:500!important;padding:8px 20px;border-radius:6px;}
+@media(max-width:860px){.nav-links{display:none;}}
+
+/* HERO */
+.hero{background:var(--navy);padding:130px 5vw 80px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(244,160,36,0.06) 0%,transparent 70%);pointer-events:none;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(244,160,36,0.1);border:1px solid rgba(244,160,36,0.3);color:var(--accent);font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:6px 18px;border-radius:100px;margin-bottom:24px;}
+h1{font-family:'Fraunces',serif;font-size:clamp(40px,6vw,72px);font-weight:600;color:var(--white);line-height:1.08;letter-spacing:-1.5px;margin-bottom:20px;}
+h1 em{font-style:italic;font-weight:300;color:var(--accent);}
+.hero-sub{font-size:18px;color:rgba(255,255,255,0.5);max-width:560px;margin:0 auto 40px;font-weight:300;line-height:1.8;}
+
+/* SUBSCRIBER BANNER */
+.sub-banner{background:rgba(13,158,117,0.1);border:1px solid rgba(13,158,117,0.25);border-radius:14px;padding:20px 28px;max-width:720px;margin:0 auto 48px;display:flex;gap:16px;align-items:center;text-align:left;}
+.sub-banner-icon{font-size:28px;flex-shrink:0;}
+.sub-banner h3{font-size:16px;font-weight:500;color:var(--white);margin-bottom:4px;}
+.sub-banner p{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;}
+.sub-banner p a{color:var(--teal);}
+
+.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;}
+.h-stat{text-align:center;}
+.h-stat-num{font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:var(--white);letter-spacing:-1px;line-height:1;}
+.h-stat-num span{color:var(--accent);}
+.h-stat-label{font-size:11px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-top:3px;}
+
+/* FREE BANNER */
+.free-band{background:var(--accent);padding:18px 5vw;text-align:center;}
+.free-band p{font-size:14px;font-weight:500;color:var(--navy);}
+.free-band a{color:var(--navy);font-weight:600;text-decoration:underline;}
+
+/* COURSES GRID */
+.courses-section{padding:80px 5vw;}
+.s-inner{max-width:1100px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:14px;}
+h2{font-family:'Fraunces',serif;font-size:clamp(28px,4vw,48px);font-weight:600;letter-spacing:-1px;line-height:1.1;color:var(--navy);}
+h2 em{font-style:italic;font-weight:300;color:var(--teal);}
+
+/* CATEGORY FILTERS */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0;}
+.filter-btn{padding:8px 16px;border-radius:100px;border:1px solid var(--border);background:var(--white);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;color:var(--muted);cursor:pointer;transition:all 0.2s;}
+.filter-btn:hover{border-color:var(--navy);color:var(--navy);}
+.filter-btn.active{background:var(--navy);color:var(--white);border-color:var(--navy);}
+
+/* COURSE CARDS */
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.course-card{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer;}
+.course-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(10,22,40,0.1);}
+.course-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;}
+.course-thumb.sales{background:linear-gradient(135deg,#0A1628 0%,#1C3A5E 100%);}
+.course-thumb.growth{background:linear-gradient(135deg,#0A3320 0%,#0D6E45 100%);}
+.course-thumb.ai{background:linear-gradient(135deg,#2A0A28 0%,#6E0D6A 100%);}
+.course-thumb.blockchain{background:linear-gradient(135deg,#2A1A0A 0%,#8A5A10 100%);}
+.course-thumb.content{background:linear-gradient(135deg,#0A1A2A 0%,#0A4A7A 100%);}
+.course-thumb.career{background:linear-gradient(135deg,#1A0A0A 0%,#7A1A1A 100%);}
+
+.free-tag{position:absolute;top:12px;right:12px;background:var(--teal);color:var(--white);font-size:10px;font-weight:500;letter-spacing:1px;padding:3px 10px;border-radius:100px;}
+.sub-free-tag{position:absolute;top:12px;right:12px;background:var(--accent);color:var(--navy);font-size:10px;font-weight:500;letter-spacing:0.5px;padding:3px 10px;border-radius:100px;}
+
+.course-body{padding:20px;}
+.course-cat{font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.course-card h3{font-size:16px;font-weight:500;color:var(--navy);margin-bottom:8px;line-height:1.4;letter-spacing:-0.2px;}
+.course-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+.course-meta{display:flex;justify-content:space-between;align-items:center;}
+.course-price{font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--navy);letter-spacing:-0.3px;}
+.course-price .original{font-size:13px;color:var(--muted);text-decoration:line-through;font-family:'DM Sans',sans-serif;font-weight:400;margin-right:6px;}
+.course-price.free-price{color:var(--teal);}
+.course-btn{font-size:12px;font-weight:500;color:var(--navy);background:var(--accent);padding:7px 16px;border-radius:6px;text-decoration:none;transition:opacity 0.2s;}
+.course-btn:hover{opacity:0.85;}
+.course-btn.sub-btn{background:var(--teal-light);color:var(--teal);}
+
+@media(max-width:860px){.courses-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:580px){.courses-grid{grid-template-columns:1fr;}}
+
+/* HOW TO ACCESS */
+.access-section{background:var(--off);padding:80px 5vw;}
+.access-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border-radius:16px;overflow:hidden;margin-top:48px;}
+.access-step{background:var(--white);padding:32px 24px;}
+.a-num{font-family:'Fraunces',serif;font-size:48px;font-weight:600;color:var(--border);letter-spacing:-2px;line-height:1;margin-bottom:14px;}
+.access-step h3{font-size:16px;font-weight:500;color:var(--navy);margin-bottom:8px;}
+.access-step p{font-size:13px;color:var(--muted);line-height:1.65;}
+.a-accent{height:3px;background:var(--accent);margin-bottom:0;position:absolute;top:0;left:0;right:0;}
+.access-step{position:relative;}
+@media(max-width:700px){.access-grid{grid-template-columns:1fr;}}
+
+/* GUMROAD NOTE */
+.gumroad-note{background:var(--navy);padding:64px 5vw;text-align:center;}
+.gumroad-note h2{color:var(--white);}
+.gumroad-note h2 em{color:var(--accent);}
+.gumroad-note p{font-size:16px;color:rgba(255,255,255,0.45);max-width:560px;margin:16px auto 36px;font-weight:300;line-height:1.8;}
+.btn-p{background:var(--accent);color:var(--navy);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;padding:14px 32px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform 0.2s,box-shadow 0.2s;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(244,160,36,0.3);}
+.btn-o{background:transparent;color:rgba(255,255,255,0.75);font-family:'DM Sans',sans-serif;font-size:15px;padding:14px 32px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);cursor:pointer;text-decoration:none;transition:border-color 0.2s;}
+.btn-o:hover{border-color:rgba(255,255,255,0.45);color:var(--white);}
+.btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+
+  /* UNIFIED FOOTER */
+  footer{background:#060E1A;padding:0;}
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    padding: 56px 5vw 0;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+  .footer-brand { }
+  .footer-logo-row {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .footer-wordmark {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600;
+    color: #FFFFFF; text-decoration: none; letter-spacing: -0.3px;
+  }
+  .footer-wordmark span { color: #F4A024; }
+  .footer-tagline {
+    font-size: 13px; color: rgba(255,255,255,0.38); line-height: 1.7;
+    margin-bottom: 20px; max-width: 240px;
+  }
+  .footer-legal-block {
+    font-size: 11px; color: rgba(255,255,255,0.2);
+    line-height: 1.9; border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 16px;
+  }
+  .footer-col h4 {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block; font-size: 13px; color: rgba(255,255,255,0.5);
+    text-decoration: none; margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: #F4A024; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 48px; padding: 20px 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: none;
+  }
+  .footer-bottom p { font-size: 11px; color: rgba(255,255,255,0.2); }
+  .footer-bottom a { color: rgba(255,255,255,0.3); text-decoration: none; }
+  .footer-bottom a:hover { color: rgba(255,255,255,0.6); }
+  @media (max-width: 860px) {
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  }
+  @media (max-width: 520px) {
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">i<span>Manage</span>Works</a>
+  <ul class="nav-links">
+    <li><a href="platform.html">Platform</a></li>
+    <li><a href="universities.html">Universities</a></li>
+    <li><a href="students.html">For Students</a></li>
+    <li><a href="icourses.html" style="color:#fff;">iCourses</a></li>
+    <li><a href="contact.html" class="nav-cta">Partner With Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">iCourses · Career Learning</div>
+  <h1>Practical courses for<br><em>real career outcomes.</em></h1>
+  <p class="hero-sub">14+ courses covering Sales, Growth, AI Tools, Blockchain, Content Creation and Career Skills — built for working professionals and students who want an edge.</p>
+
+  <div class="sub-banner">
+    <div class="sub-banner-icon">🎓</div>
+    <div>
+      <h3>iManageWorks platform subscribers get ALL courses FREE</h3>
+      <p>Enrolled on iManageWorks for ₹1,499/year? Every iCourse is included at no extra cost. <a href="students.html">Get platform access →</a></p>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="h-stat"><div class="h-stat-num">14<span>+</span></div><div class="h-stat-label">Courses</div></div>
+    <div class="h-stat"><div class="h-stat-num">15<span>hrs</span></div><div class="h-stat-label">Video Content</div></div>
+    <div class="h-stat"><div class="h-stat-num">6</div><div class="h-stat-label">Topic Areas</div></div>
+    <div class="h-stat"><div class="h-stat-num">₹0</div><div class="h-stat-label">For Subscribers</div></div>
+  </div>
+</div>
+
+<!-- FREE SUBSCRIBER BAND -->
+<div class="free-band">
+  <p>🎓 iManageWorks platform subscribers (₹1,499/yr) get ALL courses free. <a href="students.html">Enroll on the platform →</a> and access everything below at no additional cost.</p>
+</div>
+
+<!-- COURSES -->
+<section class="courses-section">
+  <div class="s-inner">
+    <div class="s-label">All Courses</div>
+    <h2>Browse all <em>iCourses.</em></h2>
+
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">All Courses</button>
+      <button class="filter-btn" data-filter="sales">Sales</button>
+      <button class="filter-btn" data-filter="growth">Growth</button>
+      <button class="filter-btn" data-filter="ai">AI Tools</button>
+      <button class="filter-btn" data-filter="blockchain">Blockchain</button>
+      <button class="filter-btn" data-filter="content">Content Creation</button>
+      <button class="filter-btn" data-filter="career">Career Skills</button>
+    </div>
+
+    <div class="courses-grid" id="courses-grid">
+
+      <!-- COURSE 1 -->
+      <div class="course-card" data-cat="ai">
+        <div class="course-thumb ai">
+          🤖
+          <span class="sub-free-tag">Free for Subscribers</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">AI Tools</div>
+          <h3>Crypto Trading ChatGPT Mastery</h3>
+          <p>55+ curated videos, 15+ hours of content. Learn to trade crypto with ChatGPT — from beginner to expert including bots, DeFi and NFTs.</p>
+          <div class="course-meta">
+            <div class="course-price"><span class="original">$29</span>Free for subscribers</div>
+            <a href="https://imanageworks.gumroad.com/l/crypto-trading-mastery" target="_blank" class="course-btn">View Course →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 2 -->
+      <div class="course-card" data-cat="sales">
+        <div class="course-thumb sales">
+          📈
+          <span class="sub-free-tag">Free for Subscribers</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Sales</div>
+          <h3>Sales Mastery — From Zero to Closer</h3>
+          <p>Complete sales training covering prospecting, pitching, objection handling and closing. Built for students entering sales roles.</p>
+          <div class="course-meta">
+            <div class="course-price"><span class="original">₹999</span>Free for subscribers</div>
+            <a href="https://imanageworks.gumroad.com" target="_blank" class="course-btn">View Course →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 3 -->
+      <div class="course-card" data-cat="growth">
+        <div class="course-thumb growth">
+          🚀
+          <span class="sub-free-tag">Free for Subscribers</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Growth</div>
+          <h3>Growth Hacking for Startups</h3>
+          <p>Proven growth frameworks for early-stage products. Covers acquisition, activation, retention and referral loops.</p>
+          <div class="course-meta">
+            <div class="course-price"><span class="original">₹999</span>Free for subscribers</div>
+            <a href="https://imanageworks.gumroad.com" target="_blank" class="course-btn">View Course →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 4 -->
+      <div class="course-card" data-cat="blockchain">
+        <div class="course-thumb blockchain">
+          ⛓️
+          <span class="sub-free-tag">Free for Subscribers</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Blockchain</div>
+          <h3>Blockchain Fundamentals &amp; Web3</h3>
+          <p>Understand blockchain technology, smart contracts, DeFi and Web3 from first principles. No prior coding knowledge needed.</p>
+          <div class="course-meta">
+            <div class="course-price"><span class="original">₹799</span>Free for subscribers</div>
+            <a href="https://imanageworks.gumroad.com" target="_blank" class="course-btn">View Course →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 5 -->
+      <div class="course-card" data-cat="content">
+        <div class="course-thumb content">
+          ✍️
+          <span class="sub-free-tag">Free for Subscribers</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Content Creation</div>
+          <h3>Content Creation &amp; Personal Branding</h3>
+          <p>Build a personal brand that opens career doors. Covers LinkedIn, writing, video content and audience building for professionals.</p>
+          <div class="course-meta">
+            <div class="course-price"><span class="original">₹799</span>Free for subscribers</div>
+            <a href="https://imanageworks.gumroad.com" target="_blank" class="course-btn">View Course →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 6 -->
+      <div class="course-card" data-cat="ai">
+        <div class="course-thumb ai">
+          💡
+          <span class="sub-free-tag">Free for Subscribers</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">AI Tools</div>
+          <h3>ChatGPT for Professionals</h3>
+          <p>Master ChatGPT and AI productivity tools to 10x your work output. Covers prompting, workflows and AI-assisted career tasks.</p>
+          <div class="course-meta">
+            <div class="course-price"><span class="original">₹699</span>Free for subscribers</div>
+            <a href="https://imanageworks.gumroad.com" target="_blank" class="course-btn">View Course →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 7 -->
+      <div class="course-card" data-cat="sales">
+        <div class="course-thumb sales">
+          🤝
+          <span class="sub-free-tag">Free for Subscribers</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Sales</div>
+          <h3>B2B Sales Playbook</h3>
+          <p>End-to-end B2B sales process — from lead generation and outreach to demo, negotiation and contract close.</p>
+          <div class="course-meta">
+            <div class="course-price"><span class="original">₹999</span>Free for subscribers</div>
+            <a href="https://imanageworks.gumroad.com" target="_blank" class="course-btn">View Course →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 8 -->
+      <div class="course-card" data-cat="career">
+        <div class="course-thumb career">
+          🎯
+          <span class="sub-free-tag">Free for Subscribers</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Career Skills</div>
+          <h3>Resume, LinkedIn &amp; Interview Mastery</h3>
+          <p>Build a job-winning resume, optimise your LinkedIn and nail every interview. Practical templates and frameworks included.</p>
+          <div class="course-meta">
+            <div class="course-price"><span class="original">₹699</span>Free for subscribers</div>
+            <a href="https://imanageworks.gumroad.com" target="_blank" class="course-btn">View Course →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 9 -->
+      <div class="course-card" data-cat="growth">
+        <div class="course-thumb growth">
+          📊
+          <span class="sub-free-tag">Free for Subscribers</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Growth</div>
+          <h3>Digital Marketing &amp; SEO Fundamentals</h3>
+          <p>Covers SEO, social media marketing, paid ads and analytics. Build the marketing skills employers actually look for.</p>
+          <div class="course-meta">
+            <div class="course-price"><span class="original">₹799</span>Free for subscribers</div>
+            <a href="https://imanageworks.gumroad.com" target="_blank" class="course-btn">View Course →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VIEW ALL ON GUMROAD -->
+    <div style="text-align:center;margin-top:48px;padding:32px;background:var(--off);border-radius:14px;border:1px solid var(--border);">
+      <p style="font-size:15px;color:var(--muted);margin-bottom:16px;">View all 14+ courses including PDFs, templates and toolkits on the full iManageWorks store.</p>
+      <a href="https://imanageworks.gumroad.com" target="_blank" class="course-btn" style="font-size:14px;padding:12px 28px;display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:var(--white);border-radius:8px;text-decoration:none;">Browse Full Course Library on Gumroad →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ACCESS FREE -->
+<section class="access-section">
+  <div class="s-inner">
+    <div class="s-label">Free Access for Subscribers</div>
+    <h2>How to access all courses <em>free.</em></h2>
+    <p style="font-size:16px;color:var(--muted);max-width:540px;margin-top:12px;font-weight:300;line-height:1.7;">Platform subscribers don't pay for courses separately. Here's how it works:</p>
+    <div class="access-grid">
+      <div class="access-step">
+        <div class="a-accent"></div>
+        <div class="a-num">01</div>
+        <h3>Enroll on iManageWorks Platform</h3>
+        <p>Pay ₹1,499/year via your partner university or directly. Your platform account is activated immediately.</p>
+      </div>
+      <div class="access-step">
+        <div class="a-accent" style="background:var(--teal);"></div>
+        <div class="a-num">02</div>
+        <h3>Get Your Subscriber Access Code</h3>
+        <p>Once enrolled, you receive a unique subscriber access code via email. This unlocks all iCourses on Gumroad at zero additional cost.</p>
+      </div>
+      <div class="access-step">
+        <div class="a-accent" style="background:var(--navy);"></div>
+        <div class="a-num">03</div>
+        <h3>Access All Courses on Gumroad</h3>
+        <p>Use your access code on the Gumroad course page to enroll for free. You get lifetime access to all 14+ courses with your subscription.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUMROAD NOTE / CTA -->
+<div class="gumroad-note">
+  <div class="s-label" style="color:var(--teal);text-align:center;">Not a Platform Subscriber Yet?</div>
+  <h2 style="color:var(--white);">Get the platform and all courses for <em>₹1,499/year.</em></h2>
+  <p>Cheaper than buying one course. You get the full career infrastructure platform — assessments, roadmaps, mentors, internships, Placement Readiness Score — AND all 14+ courses included free.</p>
+  <div class="btn-row">
+    <a href="students.html" class="btn-p">Enroll on Platform →</a>
+    <a href="https://imanageworks.gumroad.com" target="_blank" class="btn-o">Browse Gumroad Store</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <img src="data:image/jpeg;base64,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" width="38" height="38" alt="iManageWorks" style="display:block;flex-shrink:0;border-radius:6px;">
+        <a href="index.html" class="footer-wordmark">i<span>Manage</span>Works</a>
+      </div>
+      <p class="footer-tagline">EdTech Career Infrastructure Platform. Bridging the gap between learning and earning for every student in India.</p>
+      <div class="footer-legal-block">
+        GRABITY IMANAGEWORKS GLOBAL PRIVATE LIMITED<br>
+        CIN: U85500GJ2024PTC153482 &nbsp;|&nbsp; GSTIN: 24AALCG3799G1Z7<br>
+        PAN: AALCG3799G &nbsp;|&nbsp; UDYAM-GJ-05-0056266<br>
+        2nd Floor, Plot 753 D, Tilaknagar, Bhavnagar &ndash; 364001, Gujarat
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <a href="index.html">Home</a>
+      <a href="platform.html">Platform</a>
+      <a href="students.html">For Students</a>
+      <a href="universities.html">For Universities</a>
+      <a href="icourses.html">iCourses</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="refund-policy.html">Refund Policy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:growth@imanageworks.com">growth@imanageworks.com</a>
+      <a href="mailto:parth.jani@imanageworks.com">parth.jani@imanageworks.com</a>
+      <a href="tel:+919638599069">+91 96385 99069</a>
+      <a href="https://wa.me/919638599069" target="_blank">WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Grabity iManageWorks Global Private Limited. All rights reserved.</p>
+    <p><a href="privacy-policy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="refund-policy.html">Refund Policy</a> &nbsp;&middot;&nbsp; <a href="index.html">www.imanageworks.com</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  function filterCourses(cat, btn){
+    document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.course-card').forEach(function(card){
+      card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? '' : 'none';
+    });
+  }
+  window.filterCourses = filterCourses;
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(function(btn){
+      btn.addEventListener('click', function(){ filterCourses(btn.getAttribute('data-filter'), btn); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

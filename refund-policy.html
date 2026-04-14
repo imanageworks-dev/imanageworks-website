@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refund Policy — iManageWorks</title>
+<meta name="description" content="Refund Policy for iManageWorks. 7-day full refund guarantee. No questions asked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628; --navy-mid: #132240; --accent: #F4A024;
+    --teal: #0D9E75; --teal-light: #E1F5EE;
+    --text: #1A2740; --muted: #6B7B93; --border: #E4EAF2;
+    --white: #FFFFFF; --off-white: #F8FAFC;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.7; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.97); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 64px;
+    border-bottom: 1px solid rgba(244,160,36,0.15);
+  }
+  .nav-logo { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-back { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+  .nav-back:hover { color: var(--white); }
+
+  .page-hero { background: var(--navy); padding: 120px 5vw 60px; }
+  .hero-inner { max-width: 800px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
+  h1 { font-family: 'Fraunces', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 600; color: var(--white); letter-spacing: -1px; line-height: 1.1; }
+  h1 em { font-style: italic; font-weight: 300; color: var(--accent); }
+  .hero-meta { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 12px; }
+
+  /* GUARANTEE BADGE */
+  .guarantee { background: var(--off-white); padding: 48px 5vw; border-bottom: 1px solid var(--border); }
+  .guarantee-inner { max-width: 800px; margin: 0 auto; display: flex; gap: 32px; align-items: center; }
+  .guarantee-icon { width: 80px; height: 80px; background: var(--teal-light); border: 2px solid rgba(13,158,117,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; flex-shrink: 0; }
+  .guarantee-text h2 { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; color: var(--navy); letter-spacing: -0.5px; margin-bottom: 8px; }
+  .guarantee-text p { font-size: 16px; color: var(--muted); line-height: 1.7; }
+
+  .doc-body { max-width: 800px; margin: 0 auto; padding: 64px 5vw 96px; }
+
+  h2 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--navy); letter-spacing: -0.5px; margin: 48px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); display: inline-block; }
+
+  p { font-size: 15px; color: var(--text); line-height: 1.8; margin-bottom: 16px; }
+  ul { margin: 0 0 16px 0; padding-left: 0; list-style: none; }
+  ul li { font-size: 15px; color: var(--text); line-height: 1.8; padding: 4px 0 4px 20px; position: relative; }
+  ul li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: 12px; top: 7px; }
+
+  .step-box { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; display: flex; gap: 16px; align-items: flex-start; }
+  .step-num { width: 32px; height: 32px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; color: var(--accent); flex-shrink: 0; }
+  .step-text strong { display: block; font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+  .step-text p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.6; }
+
+  .warning-box { background: #FEF6E7; border: 1px solid rgba(244,160,36,0.3); border-radius: 10px; padding: 20px 24px; margin: 24px 0; }
+  .warning-box p { margin: 0; font-size: 14px; color: #7A4F0A; line-height: 1.7; }
+
+  .highlight-box { background: var(--teal-light); border: 1px solid rgba(13,158,117,0.2); border-radius: 10px; padding: 20px 24px; margin: 24px 0; }
+  .highlight-box p { margin: 0; font-size: 14px; color: #0A5C40; }
+
+  .info-box { background: var(--off-white); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin: 24px 0; }
+  .info-box p { margin: 0; font-size: 14px; color: var(--muted); }
+  .info-box strong { color: var(--navy); }
+
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer p { font-size: 12px; color: rgba(255,255,255,0.2); line-height: 1.8; }
+  footer a { color: rgba(255,255,255,0.35); text-decoration: none; }
+  footer a:hover { color: var(--white); }
+
+  /* ── UNIFIED FOOTER ── */
+  footer { background: #060E1A; padding: 0; }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    padding: 56px 5vw 0;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+  .footer-logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .footer-wordmark { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: #FFFFFF; text-decoration: none; letter-spacing: -0.3px; }
+  .footer-wordmark span { color: #F4A024; }
+  .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.38); line-height: 1.7; margin-bottom: 20px; max-width: 240px; }
+  .footer-legal-block { font-size: 11px; color: rgba(255,255,255,0.2); line-height: 1.9; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 16px; }
+  .footer-col h4 { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+  .footer-col a:hover { color: #F4A024; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); margin-top: 48px; padding: 20px 5vw; display: flex; align-items: center; justify-content: space-between; max-width: none; }
+  .footer-bottom p { font-size: 11px; color: rgba(255,255,255,0.2); }
+  .footer-bottom a { color: rgba(255,255,255,0.3); text-decoration: none; }
+  .footer-bottom a:hover { color: rgba(255,255,255,0.6); }
+  @media (max-width: 860px) { .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; } .footer-brand { grid-column: 1 / -1; } .footer-bottom { flex-direction: column; gap: 8px; text-align: center; } }
+  @media (max-width: 520px) { .footer-inner { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">i<span>Manage</span>Works</a>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-inner">
+    <div class="section-label">Legal</div>
+    <h1>Refund <em>Policy</em></h1>
+    <p class="hero-meta">Effective date: 1st January 2025 &nbsp;·&nbsp; Last updated: April 2025</p>
+  </div>
+</div>
+
+<!-- GUARANTEE BANNER -->
+<div class="guarantee">
+  <div class="guarantee-inner">
+    <div class="guarantee-icon">✓</div>
+    <div class="guarantee-text">
+      <h2>7-Day Full Refund Guarantee</h2>
+      <p>If you are not satisfied with the iManageWorks platform for any reason within 7 days of your enrollment date, we will refund your full ₹1,499 — no questions asked. This is our commitment to you.</p>
+    </div>
+  </div>
+</div>
+
+<div class="doc-body">
+
+  <h2>1. Overview</h2>
+  <p>This Refund Policy applies to all student subscriptions purchased on the iManageWorks platform operated by <strong>GRABITY IMANAGEWORKS GLOBAL PRIVATE LIMITED</strong> (CIN: U85500GJ2024PTC153482).</p>
+  <p>We believe in our platform and stand behind it with a clear, no-hassle refund policy. If our platform does not meet your expectations, you should not have to pay for it.</p>
+
+  <h2>2. Eligibility for Refund</h2>
+  <p>You are eligible for a full refund if:</p>
+  <ul>
+    <li>You request the refund within <strong>7 calendar days</strong> of your enrollment/payment date</li>
+    <li>Your account was not used to download, export or copy significant platform content</li>
+    <li>This is your first subscription (refund applies once per user)</li>
+  </ul>
+
+  <div class="warning-box">
+    <p><strong>Please note:</strong> Refund requests made after 7 days of enrollment will not be accepted, except in cases of technical failure or duplicate payment (see Section 4 below). We encourage you to raise any concerns early.</p>
+  </div>
+
+  <h2>3. How to Request a Refund</h2>
+  <p>The refund process is simple and takes under 5 minutes on your end:</p>
+
+  <div class="step-box">
+    <div class="step-num">1</div>
+    <div class="step-text">
+      <strong>Send an email to growth@imanageworks.com</strong>
+      <p>Subject: "Refund Request — [Your Full Name] — [Enrollment Date]"</p>
+    </div>
+  </div>
+  <div class="step-box">
+    <div class="step-num">2</div>
+    <div class="step-text">
+      <strong>Include your payment details</strong>
+      <p>Provide your registered email address and the transaction/order reference number from your payment confirmation.</p>
+    </div>
+  </div>
+  <div class="step-box">
+    <div class="step-num">3</div>
+    <div class="step-text">
+      <strong>We acknowledge within 24 hours</strong>
+      <p>Our team will confirm receipt of your refund request within 1 working day.</p>
+    </div>
+  </div>
+  <div class="step-box">
+    <div class="step-num">4</div>
+    <div class="step-text">
+      <strong>Refund processed within 7 working days</strong>
+      <p>The refund amount of ₹1,499 will be credited back to your original payment method (UPI, bank account, card) within 7 working days of approval.</p>
+    </div>
+  </div>
+
+  <h2>4. Special Cases</h2>
+
+  <p><strong>Duplicate payment:</strong> If you were charged twice for the same enrollment, we will refund the duplicate charge immediately upon verification — regardless of when it is reported.</p>
+
+  <p><strong>Technical failure:</strong> If you paid but were unable to access the platform due to a technical error on our end, you are entitled to either a full refund or a 30-day extension of your subscription, at your choice.</p>
+
+  <p><strong>University partner dissolution:</strong> If your university's partnership with iManageWorks ends mid-year and the platform becomes inaccessible to you as a result, you will receive a pro-rated refund for the unused months of your subscription.</p>
+
+  <h2>5. Non-Refundable Situations</h2>
+  <ul>
+    <li>Refund requests made after 7 calendar days of enrollment (except special cases above)</li>
+    <li>Change of mind after 7 days</li>
+    <li>University-facilitated enrollments where the university has already received the revenue share disbursement (in this case, the university portion of ₹300 may not be recovered)</li>
+  </ul>
+
+  <h2>6. Refund Amount &amp; Method</h2>
+  <div class="highlight-box">
+    <p>Full refund amount: <strong>₹1,499</strong> — the complete subscription fee you paid. Refunds are processed to your original payment method only. We do not issue refunds via a different method or as platform credits unless you specifically request it.</p>
+  </div>
+  <p>Please note that payment gateway processing fees (if any, typically 1–2%) may be deducted by the payment processor and are outside our control. We refund the full amount we received.</p>
+
+  <h2>7. GST on Refunds</h2>
+  <p>As per GST regulations in India, the GST component of your subscription (included within the ₹1,499) will also be refunded. A credit note will be issued against your original GST invoice within 3 working days of refund processing.</p>
+
+  <h2>8. Cancellation of Subscription</h2>
+  <p>You can cancel your auto-renewal at any time from your account settings. Cancellation stops future billing but does not refund the current subscription period (unless within the 7-day window). Your access continues until the end of the paid period.</p>
+
+  <h2>9. Contact for Refund Queries</h2>
+  <div class="info-box">
+    <p>
+      <strong>Email:</strong> <a href="mailto:growth@imanageworks.com">growth@imanageworks.com</a><br>
+      <strong>Direct (Founder):</strong> <a href="mailto:parth.jani@imanageworks.com">parth.jani@imanageworks.com</a><br>
+      <strong>Phone / WhatsApp:</strong> +91 96385 99069<br>
+      <strong>Response time:</strong> Within 1 working day<br>
+      <strong>Refund processing:</strong> Within 7 working days of approval
+    </p>
+  </div>
+
+  <h2>10. Governing Law</h2>
+  <p>This Refund Policy is governed by the laws of India, including the Consumer Protection Act, 2019 and applicable RBI guidelines. Any disputes shall be subject to the jurisdiction of courts in Bhavnagar, Gujarat, India.</p>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAD+ASIDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIAQYCAwUECf/EAFYQAAECBAIDCgkHCAcFCQAAAAEAAgMEBREGBxIhMQgTGEFRVmFxgZQUFyIyQpGT0dIVFjdSgrGzIzZUcnR1ksEkM0ZTVYShJjRko7JEYmNlc6LCw+H/xAAbAQEAAgMBAQAAAAAAAAAAAAAABgcDBAUCAf/EADwRAAEDAgEIBwUJAAIDAAAAAAABAgMEEQUhMUFRU2GR0QYSExQVcbEWNIHB8CI1UmJykqGi4SXxM0Ky/9oADAMBAAIRAxEAPwCmSIiAIiIAiIgCIiAIiIAiIgCIiAIiIAs2KWINra1IuTOWVQx5UjHiuiydFl3gTM0G63HbvcO+ou5Tsbe55Dr1VVFSxLLKtmoZoIHzvSNiXVSOUW+5wZdVPAdXMN+lM0qYeTJzej54+o62oPHGOPaOjQyCACQRdfaapjqY0liW7VPk0L4Xqx6WVDCIizmIIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiALk0OvcaulYG1b5lHl3UseVzeYenK0yXI8MnC24YPqN4i88Q4tpWCpqI6aNZZVs1DLDC+Z6MYl1U5ZP5d1HHlbDA18vSpd4M7NgamjboN5XniHFtPTcWhUmn0OkS1JpUsyWk5ZmhCht4hyk8ZJ1k8ZXDDdEpmHaLL0ekSrZaTl22YwayTxuceNxOsnjXoqp8axmTEpdTEzJ813+hPMNw5lGzW5c6/JNx52I6JTMQ0aYpFXlWzMnMNs9h1EHic08TgdYI2KnWb+XVUwJWt6fpzVKmHHwOb0dTh9R1tjxxjjGsatl1l52JKJTMRUWYo9XlWzMnMNs9h1EHic08TgdYI2L7guNSYbLrYudPmm/wBT5iWGsrGanJmX5Kfn+QRtCwt7zfy6qeA6yIcTTmabMOPgk5o2Dx9R3I8cY49o6NFIItfj1q16apjqY0liW6KQSaF8L1Y9LKhhERZzEEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQGQbEEcSsjuZ8yaY2mwcFVUS0jGhuPgEcAMbMFxuWPP8AeXOo+kNW0C9bVza8tNwSDyrnYnh0eIQLDJ8F1KbdFWPpJUkafoeig7ILN75aMvhXE8Zrai1gZKTjnWEzbYx//iW2H0uvbOKqOvoJqGZYpUy/wqa0LApaqOqjSSNf8CIoM3QGbwoojYWwvMNdUXNLJychuv4Nfaxh+vyn0evYoKCaumSKJMv8ImtT5VVUdLGski/6efumMzKZEp8fBNJECdjPePDpiwc2AWm4Yw/XvtI2C42k2rk4g2ssxH6R2nbxrgrdwzDosPgSGPzVda6yAVtY+rlWR/8A0gREXQNQIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCyNRWFkC5sgOcOIWPa5pLS03BBtY9is9kBm6ytQpbC2JpgiqN/Jyk3EOqZHExx/vOQ+l17awaIB2g9qy1zmkFpAIN73F1zMUwyHEYezkz6F0ov1nQ3aKtko5Ouz4prLPZ/ZvwqLBmsLYajadUe0w5qbhu1SoO1rSNsS2q/o9eysER5ebnaTc9Ky9xfcmxJNyS7WuLW3NiQO1MLwuHDoezjz6V0qv1mQV1bJWSdd+bQmo4osuFlhdM0giIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAi5MF+K69XD+HaxiCdElRadNT8wTbQgwybdZ2NHWQvD5GsRXOWyIemsc5bNS6nkLm1lyL3tx8SnLB251rM62HMYlqcKlwjYul4A32NYjYT5rTfVxqZsJZVYGw21rpOiQZqYAIMxO/l3m/QfJGziCjlb0qoaf7LF667s3Hlc7FNgVTNlcnVTfyKpYSy5xfic6VJoc3Eg8ceK3eoQ+26w9V15OL8PT+FsRzlCqYZ4VKvDXmGSWuuAQWkgXBBCv1ydGzoVWN1xTvBsfyVQbe07T23/AFobi37rLTwbpJLiFb2L2ojVRba7+flfQbGI4NHSU3aNVVW+UhRZZt7D9ywst29hUyI6X2w3S6WcO0w/Jkjrk4J/3Zn923oX3/JdM/w2R7sz3Lqwyb4bpZ/4GB+G1eiqLle7rrl0lnxsb1UyHx/JdM/w2R7sz3LVM4KXTBldiR4pskHMp0V7HCXYC1wGoggait3Wn51RBDynxM4mwNPe31kD+az0L3rVRpf/ANk9UMVU1qQPyaF9CkEXzz1lcFyf5x61xV2IVqbBgLCdTxniGFRKS6A2YiMfE0ozi1jWtFySQD1L7sW5c4wwvd1Woc0yCNQmITd9gn7bbgdtlJu46p8V9frlV0G7zBlGS5cTrDnv0gAOphVl+Ijl1HpULxbpLNQVywtajmoiX13z5/8ACSUGCx1VKkjlVFW5+eLYYsSTqHGuDhZxCu3izKvA+JGudN0SDKTBFhMSX5CIP4fJPaFDOM9ztWpPfZnDVThVSGNJwl44EKNYDUAfNcT2LfoulVFULZ69Rd+bjzsatTgVTDlanWTdyIJRexiDDdZw9OmTrlMmpCMDbRjQy0HqOx3YSvHOoqRskbInWat0OO5rmrZyWUIiL2eQiIgCIiAIiIAiIgCIiAIiIAi5MALralt+Asu8S40mR8jU9wkw60ScjnQgs6NLjPQLlYZp44GK+VyIiaVMkcT5XdViXU1BjdIHVs1rb8E5b4sxfEYaRS4ngpNjORwYcAbPSO3bewuVYnAWReE8PmFN1Zprk8wh147bQGnoh8f2iVKzGtYxrGNa1jRZrWiwaOQDiChmI9MWNu2kbfeub4Jn42JHSdHnO+1ULbcnMhfA+58w9TGsj4lm4tYmRrMGGTClx0avKd2kDoUwUum0+lSYk6ZIy0jLA3EKXhCGy/UF9SKF1mI1NY6871X04ZiR09JDTpaNtvXiERFpGyFBm7ApsSPhei1VkNhbKzb4MR1/KG+MBbbouwqc1He6MpkOpZR1dztPTkt7m4eifSa4DX0Wc5dXBJuxxCJ++3HJ8zRxKPtKSRu70ylMVlu3sQ7SjRcgcquUrov5g+MyYwlR48M3ZEp8Bzere2r1VrGVEfwnLLDUa1tKmQAextv5LZ1RlS3qTPbqVfUs+F3Wjau5AtGz7+iHEf7M38Ri3laDuhYzYGT2IHO9OFDhjrdFYFmw1L1kSfmb6oYqzJTyeS+hSx/nHrWWgcYR9tI2XKDYu1q7NBWpafckUlspgKeqhL98n54tsdmjCaALdrnepTOtNyTkG03KjDkBrtLTkxHJ1azEJednJpWW5Kl8Xn7eulf+Zf4yJ/BZGHxdlTMbuTmERFzjbPlqdPkKpJuk6lJS07LOIJgzEIRGG3QdSiHG258w1U2xJjDkzFo00dYhPJiy56LHym9YJtyKaEW7R4hU0brwPVPThmNeopIahLStv9aykGN8tsV4Qc81WlRHSzTqnIF4kB230h5uzY4ArT3MsNYOy6/Q57WvY5jmhzXCzmkXBHIRxhRPmDkXhfEUSLOUkmhzzyXO3lmlAedW2Hq0fs227FNMO6YMcqMq223pm+KZ+FyN1nR5zftU633LzKjItwzBy8xNgqMRV6e4yhdowp2B5cB/J5XEeg2K09TSCeOdiSRORUXShHJYnxO6r0soREWUxhERAEREAREQBERAcmbVZXcjYnEel1DCcd3lyzjOS2zzHEB42/WsdmwlVqhgl2oHVrPUpc3OeHMXPxtS8RU2lxG0yDELZmZjfk4b4TgWuDSfONvqg67XsuH0hhimoHtkVEtlS+tM3HMdPCJHx1TVYl9C+X1lLaIgRVCWAERa9jrGNDwXSodRrseLDhRYm9QmQoRe+I61yAOga9ZCyRRPlejGJdV0IeXvbG1XOWyIbCvOr9do1Ak/C61U5SnwNgdMRA255ANpOriCrhjjdB12oh8thmVZRoFxaO8iLMEatnot7AVDNXqdQqs8+cqU7Mzkw7bFjxC93Vc/cpbQdD6iX7VQ7qJqTKvJP5OBVdIYo8kKdZdeZOZZDGe6Jpks6JLYUpb5+I028KnLw4W3aGDynA9JaoPxpj/FmLnWrdXjxYF9UtD/ACcFv2G2B6zdancopnQ4JR0WWNmXWuVf8+FiOVWJ1NTke7JqTIn15hcmee3rXFZZ54611jQLxZL/AEUYZ/d7PvK29adkob5TYZ/YG/e5biqQr/epf1L6qWZS/wDgZ5J6BRtulzbJ2rAelGlh/wA1qklRpumfoeqn/ry34oWbCffof1N9UMdf7rJ+lfQp04318qxc8qO2rCukrc2rBWO8V4Tdp0WsR4EG40oDyIkF23ax2r1WU34L3RMhMFsviulOk3E28KkgXw9u0wydIADjBPUqzJcrk12CUdbdZWZdaZF/34m/S4lUU2RjsmpcqF/8PV+i4hkvDKHU5WoQON0CIHFp22cNoOvYQvTX5+Uepz9Jm4c5TZuPKTDNkSDELHdVx92xTHgfdCV2nNbL4okm1mDr/pEO0KOOvVou9QUMr+iFRFd1M7rpqXIvJf4JHS9IIn5Jk6q686cy0CLwcEYtomMqOapQpiJFgNiGFEbEhlj4bxr0SD0EHUTtXvKJSRvierHpZU0Kd9j2vajmrdFCImrj2caxnorvuvMTkCm4Tl4uq3hk0Gu49bYbSP4ndqrqpMz5w9jCVxlVK5X6dE8GnJkmDNQhpQTDGqGLjzTogajY7VGauLAYIoKGNsaoulVTWufkV5ikj5Kpznpbz1BERdg54REQBERAEREAXpYYo83iCvyNFkN78JnIzYMLfHaLdI8p5F5q76fMxpOdgzUvEfCjQnh8N7TYtcDcH1rxJ1lYvVz6D0y3WTrZi1+XuRWGaA+HO1t4rs82zgIrNGXYehnpdbvUpaY1rGNYxrWtaLNa0WAHIBxLW8sMUw8Y4Jp9cboiPEZoTTB6EZup46r6x0ELZlS+I1FVNO5Kpyq5Ft5eWgsejhgjiRYUsihERaBtBaVnZhgYry7qMjDY103Lt8KlTo3O+Q9dh+sLt1cq3VNYNxtCzU87qeVsrM7VuY5omysVjsy5D874gIeRay4rfc9MLfNbMaoSsGGWScyfC5XUbb28klovt0XaQ7FoZ2q7aaoZUQtlZmclytZonQyKx2dFMIiLOYgss88dawst1OB6UBd7I83ykw1+xD/rctzWjZCR4cxlDh10Mghks6GbcrYjgVvKpHEUtVyp+Z3qpZdIt6dnknoFFu6jj71lJNQ7f105LsPY4u/+KlJQ7utnEZZyrQdTqpCB/giLYwRvWxCFPzIYsSW1JJ5KVQN9pWERXMVyEREAXdCaXloaNJxNgOMnk/kulSFkHhgYozFp8vGhsfJyZ8Mmg5tw5jCCGkdLi0dpWvVTtp4XSvzNS5lgidNI2NudS0mUeG/mpl9SqREZoTIhb9Mgix31/lOB6tTfsrbERUlPM6aR0j86rdfiWXFG2NiMbmTIERFiPZwjQocaC+DGhsiQnjRex7Q5rhyEHUQoex9kFh2s77N4bimizrrlsG2lLOdxC21nZca9imRaPnfi0YQwBOzkGKIc/NDwWT16xEcDd32W3PqXSwuerjqGspXKjnKibvihp10UD4ldOl0T6yFL6lLRJObjSkYs32DFdDfou0hdpINj1hfKucQ3J18fKuCudt7ZSuVz5AiIvp8CIiAIiIAstNjdYRATduV8YilYpi4XmotpSqm8EuOpsw0av4mgjrDVaRfnpT5uYkZ2DOSsZ8GPAiNiQ4jDZzHNNwR0ghSeM+sxTsnpF1uPwCGoVj3RuWsqe3p1RLplvr15tRJMLxmOnh7OW+TNYt4iqG7PnMZtrzshr1j+gQ1jx95i/p0h3CGuJ7H1+tvFeR0/aGl1Lw/0t6iqF4+8xf06Q7hDTx95i/p0h3CGnsfX628V5D2hpdS8E5kqbrLDYqGD5TEcFo36lRdCKdKxMGIQO2z9H1lVXdtPGpKrOdOOaxRpulT07JOlpyC6DGa2Rhg6LhY2PEelRu9rtI7VNcBo6mipuwnVMi5LLo4JpuRvFaiGpm7WK+VMt9ZwREXbOYEREBcbcxuLsnqaD6MxMtHtCf5qTFGO5h+iGR/apn8RScqWxf3+b9S+pY+H+6x+SegUObrj6NpP96Q/w4imNQxuvHWy7pzPrVRv+kJ6zYD94w+Z4xT3OTyKqFFkrCuMrsIiIArW7lHDUSl4JmK7Mw3Mj1aKN6u7bAh3DTa2q7i89IsqqNDjrA2KRqDnRjmi0aTpElOybZWTgtgwQ+SY4ho2Ak7VxMfoqmupuwgVMq5b6k/2x08KqYaaftJb5EyWLlIqhePvMX9Oke4Q08feYv6dIdwhqFex9frbxXkSP2hpdS8E5lvUVQvH3mL+nSHcIaDPvMU/9ukO4Q09j6/W3ivIe0NLqXh/pb1VE3TWLDiHHkSmS8QukaPeWZbY6Lf8q71jR6m9K4Rc98xnwnsNQk4ek0jSZIww5txtB4iovjRHRHue95e5xJLibkk6ySu90f6Oy0M6zzqiqiZLb865k+lOXi2LsqokjivbTc60RFMiOhERAEREAREQBERAFJO52iYci4/h0rElJkp+BUYRl4BmYemIcXa2wOryrFt+kKNl3yUeLLzLI8CK6FFhuD2PabFrgbgjpBF1rVkHeIHxXtdM6aDNTy9lK19r2UvCcuMAuNzg6id1Cx4t8AczqJ3ULnlZimHjHBEhWrt8Ie3e5tjfQjN1O7DqcOgraFTk1RVwyOjfI5FRbLlUsSOKnkYj2tSy7kNVGXGAR/Y6id1CyMusBDZg6h90atpRY++1O0dxU992h/AnBDVvF1gPmdRB/lGqs26LwdLYTxuPkuUEtTKhBEaXhs81jh5L2AcgNj9pXCUbbozDPziy3mY8GE6JOUt3hcEMbdxaBaI3+HX9ldjAcVlgrW9q9Va7It1XTmXj/BzsVoGS0zuo1EVMuRCm52m6wsu2lYVsEDCIiAuBuXH6eUssPqTswP8A3A/zUpKJdykb5VnkFRj29TFLSpjGUtXzfqUsbDVvSR+SBQpuv/zBpX70H4T1NahPdgG2AqSOWqf/AEvWXAPvKHz+SnjFfc5PIqyiIriK8CzZYXJougJi3MOCJHE1dnqnWpGDO02QhBggxm6THxn7Ljjs0E9oVhnZeYDdtwfQz/k2rz8jcM/NbLemycVmjNzLfC5m+0PiAEDZqs3RFuUFbwqjxrFZaite6N6o1MiWVdHPOT/DaCOKmaj2oqrlW6azVDlvgE/2OondQni2wBzOovdQtrRcvvtTtHcVN7u0P4E4IaqMucA8zqH3RqHLjAR/sbROyUatqWp5tYrh4NwLP1jSb4To7zKNPpRn3DfVrcehqyQT1c8jY2PddVsmVTxLFTxMV7mpZNyFX90BN4ci47jU/DNKkZGVpzPBYj5WGGNjRAfKNhq1HyewqOV2zEUxojoj3Oe95Jc5xuXEm9yeVdSuSkg7vC2K97JnXSV3PL2sivta4REWwYQiIgCIiAIiIAiIgCy06LgVhEBJuSOaJwDMz8Cck487TZtodvUOIGuZFbqDgTq1tuD1DkUo8JPD3Nuqe3hKsTRc/epzy0yRouMMGSNebiiZhRIwc2PChyrXCFEaSC25dyWPaoxjOH4Ux3eatFS+S6X1bvI7eHVdc5Oxp1zeXzNq4SeHubdU9vCThJ4e5t1T28JdPBqpPOud7kz4k4NVJ51zvcmfEuDbo1rX+51L4zqT+p3cJPD3Nuqe3hLhMbo3DMxAiS8xhapRYMVpZEY6PCIc0ixB6CNS4cGqk8653uTPiWODVSedc73JnxL6idGk0r/cf8yuhP6lbp58GJORoktCMKC6I4w2E3LW31C/HYWC6VJWdeV7svo1Piy9RiVCTnGuG+PgaBZEba7Ta41ggjXfUeRRqdqndJVRVUKSwrdq/Wki1RBJBIrJEsqBEWRtWyYS1+5JjtiZaTUIHyoVTiBw5LsYVMShLcfn/YasD/zMH/ktU2qnMeS2IzJvLDwpb0cfkFX7dkzcRtOw5ID+riRY8Z3W0MaP+oqwKrruy/Pwz+pM/fDWfoyiLicV9/8A8qY8aVUon23eqFd0RFbhAAvQw9NSUlXJCbqEq6blIMxDiR4AdbfGBwJbfpAXwtbpKVMlMpBj6mz9TnanGp8rAitgwjDgh5iPtd20iwAI7StSuqoKWFZJ1s3Nx8spsU0Ek8iMiS6kk8JPD1/zbqnt4Sxwk8Pc26p7eEung1UjnVPdzZ8ScGqkc6p7ubPiUFt0a1r/AHJPfGd39Tu4SeHubdU9vCThJ4e5t1T28JdPBqpHOqe7mz4k4NVI51T3c2fElujWtf7i+M7v6ndwk8Pc26p7eEoszvzPOYE1IwZSTiyVOk2FzYUV4c50V21xtq2AADi18q2LNbJqh4IwdHrbsSTcxH3xkGXgOlWNER7jsvpagACexQku/g2HYW5UqqRFyXS63+ZysRq65qdhULn8vkERFJjihERAEREAREQBERAEREAREQGWutxKb9yji91OxLHwtNRLStTGnLg+jMNGwfrNuOsBQevppk3HkJ6BOysTepiBEbEhPt5rmm4PrC0cRom1tM+F2lOC6FNmjqXU0zZE0H6EotQwZmFhvEGGpKqPrNOlY8aCHTEvGmWMfCeNTwQSDa4Njxiy9T53YU5zUXv0P3qm30k7HKxzFum4sVtRE5qORyWU9tF4nzvwpznovfofvWPnhhPnPRO/Q/evPd5vwLwU+9tH+JOJ5Oc2GBizL2o05gHhUFvhUo48UWGCQO0aTe1UgcNFxBV9hjDClwRieiXGz+nQ/eqd5xU2m07MOrQ6RPS07IxonhEKJBjiKAH+UWlw1XBLv9FOuh9RIzr00iKiZ0yfBfl/JGOkMLHdWZqpqX5GmIiy3WQp0RctHuP/AMyaz+8m/gtU3KvW5QxHRabh2tyNTqkjIxTOQ4zBMR2w9JpZom2kRexH+qmk4wwkNuKKJ3+H71UeP08q4jKqNXPq3IT/AAqViUbEVU+lPcVdN2WfyuGR/wByZ++Gpu+eWEedFE7/AA/eoB3W9ZpFVmsOil1SSnjChTG+eDx2xNC7mWvonVex9SzdGoJG4nGrmqiZdH5VMeNSsWieiKmj1QghERWsQQ7YDS8hjWlzibBoFy48QV5srMOtwtgGk0YtAjQ4IiTB164r/Kft6TbsVTMjpGkz2Y1N+XJ6UlJCWcZmIZmIGMeWa2suSBcut2Aq3vzywltOKaISf+Ph+9QPphPJI5lOxFVEyrk+CfMlPR6JjUdM5U1J8z3UXh/PDCXOiid/h+9PnhhLnRRO/wAP3qD93m/AvBSTdtH+JOJ7iLw/nhhLnRRO/wAP3rw8f5j4doGEp+pSVaps5OshFspAgzLHufFOpuoHYCbnoBWSOjnkejGsW65Mx5fURMarlclkII3UWK/lzGoocrHDpGkNMM2PkujnXEOo67eS3scocXdMTEaPHfGjRDEiPJc97jcuJNyT0krpVyUFI2jp2QNzIn/a/ErqqqFqJXSO0hERbhrhERAEREAREQBERAEREAREQBERAci8naB6li56PUvYwlhiuYqqD5Cg0+JPTLIZiuhsc1ui0EC5LiBtI9a2nxMZlX/NaY9vC+NastdTQu6kkjWrqVUQzx000idZjFVNyKR9c9HqS/V6lIPiXzL5rxu2Yg/GhyXzK5rxj/mIPxrF4pQ7Zv7k5nvuNTs3cFI+v1epC4n/APFIPiXzL5rx/bwfjWDkxmVzXmPbwvjTxSh2zf3JzHcqnZu4KR8ikHxM5lc1pn20L408TOZXNaZ9tC+NPFKLbN/cnMdyqdm7gpH9yl+r1KQPEzmVzWmfbQvjTxMZlc1pn20L4198Uots39ycx3Kp2buCkfg9A9SEk8nYFIHiYzK5rTPtoXxp4mMyua0z7aF8aeJ0W2b+5OY7lU7N3BSPkUg+JjMrmtM+2hfGniZzK5rTPtoXxp4pRbZv7k5juVTs3cFI/DiARxHlQnq9SkDxM5lc1pn20L408TGZXNeY9vC+NfPFKLbN/cnMdyqdm7gpH9+r1Jfq9SkHxL5lc15j28H408S+ZXNeY9vB+NPFKLbN/cnMdxqdm7gpH1+r1LJeTxDsFlIHiXzK5rzHt4PxrU8SUKqYdqsSlVqQiSU7CDS6E8gkBwuDcEggjkWWKtpp3dWKRHLuVFPElNNGl3tVE3oqHkoiLaMAREQBERAEREAREQBERAEREAREQBERATTuQvpDqH7qf+JDVqLDkVWNyD9IVR/dT/xIatQqr6WfeK+SE6wH3NPNTFhyJYciyijJ2TFhyJYciyiAxYciWHIsogMWHIlhyLKIDFhyJYciyiAxYciWHIsogMWHIlhyLKIDFhyJYciyiAxYciqHuptWbU3+yS34at6qhbqb6Wpv9klvw1Kuh/3gv6V9UOF0h91TzT0UipERWgQkIiIAiIgCIiAIiIAiIgCIiAIiIAiIgJp3IX0hVH91P/Ehq1KpTknjmVwFieYq03IRp2HGlHS+hCiNY4Eua69z+qph4SdB5s1PvMP3KvekeEVtVXLJDHdtk1cyW4PiFNBTIyR1luusnVFBXCToHNqp94h+5OEnQObVT7xD9y4Ps7iWyXinM6ni9FtPXkTqigrhJ0Dm1U+8Q/cnCToHNqp94hp7O4lsl4pzHi9FtPXkTqigrhJ0Dm1U+8Q/cnCToHNqp94h+5PZ3EtkvFOY8Xotp68idUUFcJOgc2an3iH7k4SdA5s1PvEP3J7O4lsl4pzHi9FtPXkTqigrhJ0DmzU+8Q/cnCToHNqp94h+5PZ3EtkvFOY8Xotp68idUUFcJOgc2qn3iH7k4SdA5tVPvEP3J7O4lsl4pzHi9FtPXkTqigrhJ0Dm1U+8Q/cnCToHNqp94h+5PZ3EtkvFOY8Xotp68idUUFcJOgc2qn3iH7k4SdA5s1PvEP3J7O4lsl4pzHi9FtPXkTqqhbqb6Wpv9klvw1JHCToHNmp94h+5Qrm3i6VxtjOPXZaTiycGLBhQxDiPDnAsba9wpD0awmspKxZJo7J1VTRrTecnGq+nqKdGRuut9+80xERT8igREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf/9k=" width="38" height="38" alt="iManageWorks" style="display:block;flex-shrink:0;border-radius:6px;">
+        <a href="index.html" class="footer-wordmark">i<span>Manage</span>Works</a>
+      </div>
+      <p class="footer-tagline">EdTech Career Infrastructure Platform. Bridging the gap between learning and earning for every student in India.</p>
+      <div class="footer-legal-block">
+        GRABITY IMANAGEWORKS GLOBAL PRIVATE LIMITED<br>
+        CIN: U85500GJ2024PTC153482 &nbsp;|&nbsp; GSTIN: 24AALCG3799G1Z7<br>
+        PAN: AALCG3799G &nbsp;|&nbsp; UDYAM-GJ-05-0056266<br>
+        2nd Floor, Plot 753 D, Tilaknagar, Bhavnagar &ndash; 364001, Gujarat
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <a href="index.html">Home</a>
+      <a href="platform.html">Platform</a>
+      <a href="students.html">For Students</a>
+      <a href="universities.html">For Universities</a>
+      <a href="icourses.html">iCourses</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="refund-policy.html">Refund Policy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:growth@imanageworks.com">growth@imanageworks.com</a>
+      <a href="mailto:parth.jani@imanageworks.com">parth.jani@imanageworks.com</a>
+      <a href="tel:+919638599069">+91 96385 99069</a>
+      <a href="https://wa.me/919638599069" target="_blank">WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Grabity iManageWorks Global Private Limited. All rights reserved.</p>
+    <p><a href="privacy-policy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="refund-policy.html">Refund Policy</a> &nbsp;&middot;&nbsp; <a href="index.html">www.imanageworks.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

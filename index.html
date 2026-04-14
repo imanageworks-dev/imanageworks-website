@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iManageWorks — EdTech Career Infrastructure Platform</title>
+<meta name="description" content="iManageWorks bridges the gap between learning and earning for every student in India. DPIIT-recognised EdTech Career Infrastructure platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1628;--navy-mid:#132240;--accent:#F4A024;--accent-light:#FEF3DC;--teal:#0D9E75;--teal-light:#E1F5EE;--text:#1A2740;--muted:#6B7B93;--border:#E4EAF2;--white:#FFFFFF;--off-white:#F8FAFC;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);line-height:1.6;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;border-bottom:1px solid rgba(244,160,36,0.15);}
+.nav-logo{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:#FFFFFF;text-decoration:none;}
+.nav-logo span{color:#F4A024;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:14px;transition:color 0.2s;}
+.nav-links a:hover{color:#FFFFFF;}
+.nav-cta{background:#F4A024;color:#0A1628!important;font-weight:500!important;padding:8px 20px;border-radius:6px;}
+@media(max-width:860px){.nav-links{display:none;}}
+.hero{min-height:100vh;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5vw 80px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 20% 80%,rgba(13,158,117,0.08) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 20%,rgba(244,160,36,0.06) 0%,transparent 60%);pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(244,160,36,0.1);border:1px solid rgba(244,160,36,0.3);color:#F4A024;font-size:12px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:32px;}
+.hero-badge::before{content:'';width:6px;height:6px;background:#F4A024;border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.4);}}
+h1{font-family:'Fraunces',serif;font-size:clamp(40px,6vw,76px);font-weight:600;color:#FFFFFF;line-height:1.1;letter-spacing:-1.5px;max-width:900px;margin-bottom:24px;}
+h1 em{font-style:italic;font-weight:300;color:#F4A024;}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:rgba(255,255,255,0.6);max-width:560px;line-height:1.7;margin-bottom:48px;font-weight:300;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:72px;}
+.btn-primary{background:#F4A024;color:#0A1628;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;padding:14px 32px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform 0.2s,box-shadow 0.2s;}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(244,160,36,0.3);}
+.btn-outline{background:transparent;color:rgba(255,255,255,0.8);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:400;padding:14px 32px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);cursor:pointer;text-decoration:none;transition:border-color 0.2s,color 0.2s;}
+.btn-outline:hover{border-color:rgba(255,255,255,0.5);color:#FFFFFF;}
+.hero-stats{display:flex;gap:48px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;}
+.stat{text-align:center;}
+.stat-num{font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:#FFFFFF;letter-spacing:-1px;}
+.stat-num span{color:#F4A024;}
+.stat-label{font-size:12px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.stat-divider{width:1px;background:rgba(255,255,255,0.1);align-self:stretch;}
+section{padding:96px 5vw;}
+.section-label{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:16px;}
+h2{font-family:'Fraunces',serif;font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:-1.2px;line-height:1.1;color:var(--navy);}
+h2 em{font-style:italic;font-weight:300;color:var(--teal);}
+.section-intro{font-size:17px;color:var(--muted);line-height:1.7;max-width:560px;margin-top:16px;}
+.problem{background:var(--off-white);}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:56px;}
+.pain-points{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:20px;}
+.pain-points li{display:flex;align-items:flex-start;gap:12px;font-size:15px;color:var(--text);}
+.pain-icon{width:20px;height:20px;background:#FDEAEA;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:10px;}
+.big-number{font-family:'Fraunces',serif;font-size:96px;font-weight:600;color:var(--border);letter-spacing:-4px;line-height:1;margin-bottom:4px;}
+.quote-box{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:24px;}
+.quote-box p{font-size:15px;color:var(--text);line-height:1.7;font-style:italic;font-family:'Fraunces',serif;font-weight:300;}
+.quote-box .attr{font-size:12px;color:var(--muted);margin-top:12px;font-style:normal;font-family:'DM Sans',sans-serif;}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border-radius:16px;overflow:hidden;margin-top:56px;}
+.step-card{background:var(--white);padding:40px 32px;position:relative;}
+.step-number{font-family:'Fraunces',serif;font-size:64px;font-weight:600;color:var(--border);letter-spacing:-3px;line-height:1;margin-bottom:20px;}
+.step-card h3{font-size:18px;font-weight:500;color:var(--navy);margin-bottom:10px;}
+.step-card p{font-size:14px;color:var(--muted);line-height:1.7;}
+.step-accent{position:absolute;top:0;left:0;right:0;height:3px;}
+.features{background:var(--navy);color:var(--white);}
+.features h2{color:var(--white);}
+.features h2 em{color:#F4A024;}
+.features .section-label{color:var(--teal);}
+.features-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;flex-wrap:wrap;gap:24px;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.06);border-radius:16px;overflow:hidden;}
+.feature-card{background:var(--navy-mid);padding:36px 28px;transition:background 0.2s;}
+.feature-card:hover{background:#1a3055;}
+.feature-icon{width:44px;height:44px;background:rgba(13,158,117,0.12);border:1px solid rgba(13,158,117,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:20px;}
+.feature-card h3{font-size:16px;font-weight:500;color:#FFFFFF;margin-bottom:10px;}
+.feature-card p{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;}
+.partnership{background:var(--off-white);}
+.partner-model{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:56px;}
+.partner-model-header{background:var(--navy);padding:32px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.partner-model-header h3{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:#FFFFFF;letter-spacing:-0.5px;}
+.partner-badge{background:rgba(244,160,36,0.15);border:1px solid rgba(244,160,36,0.3);color:#F4A024;font-size:12px;font-weight:500;padding:6px 14px;border-radius:100px;}
+.partner-model-body{display:grid;grid-template-columns:1fr 1px 1fr;}
+.partner-col{padding:40px;}
+.partner-divider{background:var(--border);}
+.partner-col h4{font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.flow-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;}
+.flow-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:6px;}
+.flow-item p{font-size:14px;color:var(--text);line-height:1.6;}
+.flow-item strong{font-weight:500;color:var(--navy);}
+.revenue-pill{display:inline-flex;align-items:center;gap:8px;background:var(--teal-light);border:1px solid rgba(13,158,117,0.2);color:var(--teal);font-size:13px;font-weight:500;padding:8px 16px;border-radius:8px;margin-top:8px;}
+.roadmap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);border-radius:16px;overflow:hidden;margin-top:56px;}
+.roadmap-phase{background:var(--white);padding:32px 24px;position:relative;}
+.phase-tag{font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.phase-title{font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--navy);letter-spacing:-0.5px;margin-bottom:4px;}
+.phase-timeline{font-size:12px;color:var(--muted);margin-bottom:20px;}
+.phase-goals{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.phase-goals li{font-size:13px;color:var(--text);display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.phase-goals li::before{content:'→';color:var(--teal);font-size:11px;margin-top:2px;flex-shrink:0;}
+.phase-active::after{content:'ACTIVE';position:absolute;top:20px;right:20px;font-size:9px;font-weight:500;letter-spacing:1.5px;color:var(--teal);background:var(--teal-light);padding:3px 8px;border-radius:100px;}
+.recognition{background:var(--off-white);}
+.recognition-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;}
+.rec-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;}
+.rec-card-icon{font-size:28px;}
+.rec-card h3{font-size:16px;font-weight:500;color:var(--navy);}
+.rec-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+.rec-status{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid var(--border);}
+.status-active{color:var(--teal);}
+.status-progress{color:#F4A024;}
+.status-dot{width:6px;height:6px;border-radius:50%;}
+.status-dot.active{background:var(--teal);}
+.status-dot.progress{background:#F4A024;}
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:56px;max-width:640px;}
+.team-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:28px 24px;display:flex;gap:16px;align-items:flex-start;}
+.team-avatar{width:48px;height:48px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:#F4A024;flex-shrink:0;}
+.team-info h3{font-size:15px;font-weight:500;color:var(--navy);margin-bottom:2px;}
+.team-info .role{font-size:12px;color:var(--muted);margin-bottom:8px;}
+.team-info .din{font-size:11px;color:var(--muted);letter-spacing:0.3px;}
+.cta-section{background:var(--navy);text-align:center;padding:120px 5vw;}
+.cta-section h2{color:#FFFFFF;}
+.cta-section h2 em{color:#F4A024;}
+.cta-section p{font-size:18px;color:rgba(255,255,255,0.55);max-width:520px;margin:20px auto 48px;font-weight:300;line-height:1.7;}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+/* UNIFIED FOOTER */
+footer{background:#060E1A;padding:0;}
+.footer-inner{max-width:1100px;margin:0 auto;padding:56px 5vw 0;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;}
+.footer-logo-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.footer-wordmark{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:#FFFFFF;text-decoration:none;letter-spacing:-0.3px;}
+.footer-wordmark span{color:#F4A024;}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,0.38);line-height:1.7;margin-bottom:20px;max-width:240px;}
+.footer-legal-block{font-size:11px;color:rgba(255,255,255,0.2);line-height:1.9;border-top:1px solid rgba(255,255,255,0.06);padding-top:16px;}
+.footer-col h4{font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:16px;}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;margin-bottom:10px;transition:color 0.2s;}
+.footer-col a:hover{color:#F4A024;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);margin-top:48px;padding:20px 5vw;display:flex;align-items:center;justify-content:space-between;max-width:none;}
+.footer-bottom p{font-size:11px;color:rgba(255,255,255,0.2);}
+.footer-bottom a{color:rgba(255,255,255,0.3);text-decoration:none;}
+.footer-bottom a:hover{color:rgba(255,255,255,0.6);}
+@media(max-width:900px){.problem-grid{grid-template-columns:1fr;}.steps-grid{grid-template-columns:1fr;}.features-grid{grid-template-columns:1fr;}.partner-model-body{grid-template-columns:1fr;}.partner-divider{height:1px;width:auto;}.roadmap-grid{grid-template-columns:1fr 1fr;}.recognition-cards{grid-template-columns:1fr;}.team-grid{grid-template-columns:1fr;}.footer-inner{grid-template-columns:1fr 1fr;gap:32px;}.footer-brand{grid-column:1/-1;}.footer-bottom{flex-direction:column;gap:8px;text-align:center;}}
+@media(max-width:560px){.roadmap-grid{grid-template-columns:1fr;}.hero-stats{gap:28px;}.stat-divider{display:none;}.footer-inner{grid-template-columns:1fr;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero>*{animation:fadeUp 0.7s ease both;}
+.hero-badge{animation-delay:0.1s;}h1{animation-delay:0.2s;}.hero-sub{animation-delay:0.3s;}.hero-actions{animation-delay:0.4s;}.hero-stats{animation-delay:0.5s;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">i<span>Manage</span>Works</a>
+  <ul class="nav-links">
+    <li><a href="platform.html">Platform</a></li>
+    <li><a href="universities.html">Universities</a></li>
+    <li><a href="students.html">For Students</a></li>
+    <li><a href="icourses.html">iCourses</a></li>
+    <li><a href="contact.html" class="nav-cta">Partner With Us</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">EdTech Career Infrastructure</div>
+  <h1>Bridging the gap between <em>learning</em> and earning</h1>
+  <p class="hero-sub">India's first Career Infrastructure platform that connects students with structured career pathways — through the universities they already trust.</p>
+  <div class="hero-actions">
+    <a href="universities.html" class="btn-primary">University Partnership →</a>
+    <a href="platform.html" class="btn-outline">How It Works</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">&#8377;1,499<span>/yr</span></div><div class="stat-label">Student Access</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-num">2<span>+</span></div><div class="stat-label">University MOUs</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-num">500</div><div class="stat-label">Target Phase 1</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-num">&#8377;50L</div><div class="stat-label">Phase 1 ARR Goal</div></div>
+  </div>
+</section>
+
+<section class="problem" id="problem">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">The Problem</div>
+    <h2>India produces millions of graduates.<br><em>Too few are employment-ready.</em></h2>
+    <div class="problem-grid">
+      <div>
+        <h3 style="font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:var(--navy);margin-bottom:20px;line-height:1.3;">The gap isn't in knowledge — it's in infrastructure.</h3>
+        <p style="color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:16px;">Students finish degrees with strong subject knowledge but no career scaffolding. Universities lack the bandwidth to provide individualised career support at scale.</p>
+        <ul class="pain-points">
+          <li><div class="pain-icon">✕</div>No structured path from classroom to career for most students</li>
+          <li><div class="pain-icon">✕</div>University career cells are under-resourced and fragmented</li>
+          <li><div class="pain-icon">✕</div>Students pay &#8377;2–10L in tuition but get minimal career ROI</li>
+          <li><div class="pain-icon">✕</div>Employers struggle to find work-ready graduates consistently</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <div>
+          <div class="big-number">45%</div>
+          <div style="font-size:15px;color:var(--muted);">of Indian graduates are considered unemployable despite holding formal degrees</div>
+        </div>
+        <div class="quote-box">
+          <p>"The degree certifies attendance. iManageWorks certifies readiness."</p>
+          <div class="attr">— Parth Jani, Founder</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="platform">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:64px;">
+      <div class="section-label">Platform</div>
+      <h2>One platform. Three stakeholders. <em>One outcome.</em></h2>
+      <p class="section-intro" style="margin:16px auto 0;">Built around the university relationship students already have.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-accent" style="background:var(--teal);"></div><div class="step-number">01</div><h3>Student Enrolls</h3><p>Student pays &#8377;1,499/year directly to iManageWorks. Access is unlocked through their enrolled university.</p></div>
+      <div class="step-card"><div class="step-accent" style="background:#F4A024;"></div><div class="step-number">02</div><h3>Career Infrastructure Activates</h3><p>Student gains structured access to career assessments, skill roadmaps, mentor networks, internship pipelines and placement-readiness tools.</p></div>
+      <div class="step-card"><div class="step-accent" style="background:var(--navy);"></div><div class="step-number">03</div><h3>University Earns Revenue Share</h3><p>University receives &#8377;300 per enrolled student per year (20% revenue share), paid quarterly — zero operational cost.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="features-header">
+      <div><div class="section-label">What's Inside</div><h2>Built for the <em>complete</em> career journey</h2></div>
+      <p style="font-size:15px;color:rgba(255,255,255,0.4);max-width:320px;font-weight:300;">Not a course platform. Not a job board. A career operating system for students.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">🎯</div><h3>Career Assessment Engine</h3><p>Personalised aptitude, interest and skill gap analysis mapped to industry-relevant career tracks.</p></div>
+      <div class="feature-card"><div class="feature-icon">🗺️</div><h3>Skill Roadmaps</h3><p>Curated learning pathways per career domain — structured, sequenced and actionable.</p></div>
+      <div class="feature-card"><div class="feature-icon">🤝</div><h3>Mentor Network</h3><p>Access to verified industry mentors for guidance, mock interviews and career direction.</p></div>
+      <div class="feature-card"><div class="feature-icon">💼</div><h3>Internship Pipeline</h3><p>Pre-vetted internship and project opportunities matched to student profile and location.</p></div>
+      <div class="feature-card"><div class="feature-icon">📊</div><h3>Placement Readiness Score</h3><p>A living score that tracks progress and signals employer-readiness — not just course completion.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏛️</div><h3>University Dashboard</h3><p>University administrators track student cohort progress and placement outcomes in real time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="partnership" id="universities">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">University Partners</div>
+    <h2>Zero cost. <em>Real revenue.</em> Better outcomes.</h2>
+    <p class="section-intro">Universities don't pay anything. They earn a recurring revenue share while improving their students' career outcomes.</p>
+    <div class="partner-model">
+      <div class="partner-model-header">
+        <h3>Founding Partner Model</h3>
+        <div class="partner-badge">Limited to first 10 universities</div>
+      </div>
+      <div class="partner-model-body">
+        <div class="partner-col">
+          <h4>What Universities Get</h4>
+          <div class="flow-item"><div class="flow-dot"></div><p><strong>&#8377;300 per student per year</strong> — quarterly disbursements, zero admin overhead</p></div>
+          <div class="flow-item"><div class="flow-dot"></div><p><strong>Co-branded student experience</strong> — platform reflects the university's brand</p></div>
+          <div class="flow-item"><div class="flow-dot"></div><p><strong>Placement outcome dashboard</strong> — data to improve NAAC and placement reports</p></div>
+          <div class="flow-item"><div class="flow-dot"></div><p><strong>Founding Partner status</strong> — listed on platform, preferred terms, priority support</p></div>
+          <div class="revenue-pill">📈 1,000 students = &#8377;3,00,000/year passively</div>
+        </div>
+        <div class="partner-divider"></div>
+        <div class="partner-col">
+          <h4>What Students Get</h4>
+          <div class="flow-item"><div class="flow-dot" style="background:#F4A024;"></div><p>Full career infrastructure access for <strong>&#8377;1,499/year</strong> — less than &#8377;125/month</p></div>
+          <div class="flow-item"><div class="flow-dot" style="background:#F4A024;"></div><p>Career assessment, roadmaps, mentorship, internships — in one place</p></div>
+          <div class="flow-item"><div class="flow-dot" style="background:#F4A024;"></div><p>Recognised by their own university — trust baked in from day one</p></div>
+          <div class="flow-item"><div class="flow-dot" style="background:#F4A024;"></div><p>Placement Readiness Score signals employer-ready status</p></div>
+          <a href="contact.html" class="btn-primary" style="margin-top:12px;display:inline-flex;font-size:14px;">Request MOU Draft →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Growth Roadmap</div>
+    <h2>From 500 students to <em>$100M.</em></h2>
+    <p class="section-intro">Staged, milestone-driven growth with external validation at each phase.</p>
+    <div class="roadmap-grid">
+      <div class="roadmap-phase phase-active"><div class="phase-tag">Phase 1</div><div class="phase-title">Foundation</div><div class="phase-timeline">0 – 6 months</div><ul class="phase-goals"><li>DPIIT Startup Recognition</li><li>GMIU Founding MOU signed</li><li>MVP platform live</li><li>500 students enrolled</li><li>&#8377;50L ARR target</li></ul></div>
+      <div class="roadmap-phase"><div class="phase-tag">Phase 2</div><div class="phase-title">Scale</div><div class="phase-timeline">6 – 18 months</div><ul class="phase-goals"><li>iStart Gujarat funding</li><li>SISFS seed capital</li><li>5,000 students</li><li>10 universities</li><li>&#8377;3.5Cr ARR</li></ul></div>
+      <div class="roadmap-phase"><div class="phase-tag">Phase 3</div><div class="phase-title">Expand</div><div class="phase-timeline">18 – 36 months</div><ul class="phase-goals"><li>Series A raise</li><li>1 lakh students</li><li>100 universities</li><li>Pan-India presence</li><li>Employer B2B revenue</li></ul></div>
+      <div class="roadmap-phase"><div class="phase-tag">Phase 4</div><div class="phase-title">Dominance</div><div class="phase-timeline">3 – 5 years</div><ul class="phase-goals"><li>$100M ARR</li><li>B2B SaaS for universities</li><li>Government contracts</li><li>Category leader</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="recognition">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Recognition &amp; Compliance</div>
+    <h2>Built to the <em>highest standards</em> from day one.</h2>
+    <div class="recognition-cards">
+      <div class="rec-card"><div class="rec-card-icon">🏛️</div><h3>DPIIT Startup Recognition</h3><p>Registered under DPIIT Startup India scheme. Enabling access to tax benefits, fast-track IP and government scheme eligibility.</p><div class="rec-status status-progress"><div class="status-dot progress"></div>In Progress</div></div>
+      <div class="rec-card"><div class="rec-card-icon">🏢</div><h3>MCA Registered Company</h3><p>Incorporated as a Private Limited company under MCA. CIN: U85500GJ2024PTC153482. Fully GST-registered and compliant.</p><div class="rec-status status-active"><div class="status-dot active"></div>Active</div></div>
+      <div class="rec-card"><div class="rec-card-icon">🏭</div><h3>Udyam MSME Registration</h3><p>Registered under Udyam MSME scheme: UDYAM-GJ-05-0056266. Eligible for MSME-specific funding and support programmes.</p><div class="rec-status status-active"><div class="status-dot active"></div>Active</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Leadership</div>
+    <h2>Founder-led. <em>Mission-driven.</em></h2>
+    <p class="section-intro">Based in Gujarat, building for every student in India.</p>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar">PJ</div><div class="team-info"><h3>Parth Kamleshkumar Jani</h3><div class="role">Founder &amp; Director</div><div class="din">DIN: 10708016</div></div></div>
+      <div class="team-card"><div class="team-avatar">BJ</div><div class="team-info"><h3>Bharatiben Kamleshbhai Jani</h3><div class="role">Co-Director</div><div class="din">DIN: 10708017</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="section-label" style="color:var(--teal);">Get In Touch</div>
+  <h2>Ready to become a <em>Founding Partner</em> university?</h2>
+  <p>Join the first cohort of universities transforming their students' career outcomes — at zero cost.</p>
+  <div class="cta-buttons">
+    <a href="mailto:growth@imanageworks.com" class="btn-primary">growth@imanageworks.com →</a>
+    <a href="tel:+919638599069" class="btn-outline">+91 96385 99069</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <img src="data:image/jpeg;base64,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" width="38" height="38" alt="iManageWorks" style="display:block;flex-shrink:0;border-radius:6px;">
+        <a href="index.html" class="footer-wordmark">i<span>Manage</span>Works</a>
+      </div>
+      <p class="footer-tagline">EdTech Career Infrastructure Platform. Bridging the gap between learning and earning for every student in India.</p>
+      <div class="footer-legal-block">
+        GRABITY IMANAGEWORKS GLOBAL PRIVATE LIMITED<br>
+        CIN: U85500GJ2024PTC153482 &nbsp;|&nbsp; GSTIN: 24AALCG3799G1Z7<br>
+        PAN: AALCG3799G &nbsp;|&nbsp; UDYAM-GJ-05-0056266<br>
+        2nd Floor, Plot 753 D, Tilaknagar, Bhavnagar &ndash; 364001, Gujarat
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <a href="index.html">Home</a>
+      <a href="platform.html">Platform</a>
+      <a href="students.html">For Students</a>
+      <a href="universities.html">For Universities</a>
+      <a href="icourses.html">iCourses</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="refund-policy.html">Refund Policy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:growth@imanageworks.com">growth@imanageworks.com</a>
+      <a href="mailto:parth.jani@imanageworks.com">parth.jani@imanageworks.com</a>
+      <a href="tel:+919638599069">+91 96385 99069</a>
+      <a href="https://wa.me/919638599069" target="_blank">WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Grabity iManageWorks Global Private Limited. All rights reserved.</p>
+    <p><a href="privacy-policy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="refund-policy.html">Refund Policy</a> &nbsp;&middot;&nbsp; <a href="index.html">www.imanageworks.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
