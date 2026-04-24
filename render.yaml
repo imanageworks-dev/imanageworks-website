@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: imanageworks-payment-automation
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: MAKE_WEBHOOK_URL
+        sync: false
+      - key: PORT
+        value: 3000

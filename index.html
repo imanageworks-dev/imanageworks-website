@@ -32,6 +32,8 @@ h1 em{font-style:italic;font-weight:300;color:#F4A024;}
 .hero-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:72px;}
 .btn-primary{background:#F4A024;color:#0A1628;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;padding:14px 32px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform 0.2s,box-shadow 0.2s;}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(244,160,36,0.3);}
+.enroll-btn{background:#F4A024;color:#0A1628;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;padding:14px 32px;border-radius:8px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform 0.2s,box-shadow 0.2s;}
+.enroll-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(244,160,36,0.3);}
 .btn-outline{background:transparent;color:rgba(255,255,255,0.8);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:400;padding:14px 32px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);cursor:pointer;text-decoration:none;transition:border-color 0.2s,color 0.2s;}
 .btn-outline:hover{border-color:rgba(255,255,255,0.5);color:#FFFFFF;}
 .hero-stats{display:flex;gap:48px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;}
@@ -157,6 +159,7 @@ footer{background:#060E1A;padding:0;}
   <h1>Bridging the gap between <em>learning</em> and earning</h1>
   <p class="hero-sub">India's first Career Infrastructure platform that connects students with structured career pathways — through the universities they already trust.</p>
   <div class="hero-actions">
+    <button type="button" id="enroll-now-button" class="enroll-btn">Enroll Now — ₹1,499/year</button>
     <a href="universities.html" class="btn-primary">University Partnership →</a>
     <a href="platform.html" class="btn-outline">How It Works</a>
   </div>
@@ -355,5 +358,63 @@ footer{background:#060E1A;padding:0;}
     <p><a href="privacy-policy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="refund-policy.html">Refund Policy</a> &nbsp;&middot;&nbsp; <a href="index.html">www.imanageworks.com</a></p>
   </div>
 </footer>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  async function fetchRazorpayKey() {
+    const envKey = window.process && window.process.env ? window.process.env.RAZORPAY_KEY_ID : '';
+    if (envKey) return envKey;
+    try {
+      const response = await fetch('/api/config');
+      if (!response.ok) return '';
+      const data = await response.json();
+      return data.razorpayKeyId || '';
+    } catch (error) {
+      return '';
+    }
+  }
+
+  async function openEnrollmentCheckout() {
+    const key = await fetchRazorpayKey();
+    if (!key) {
+      alert('Payment is not configured yet. Please contact support.');
+      return;
+    }
+
+    const name = window.prompt('Enter your full name') || '';
+    const email = window.prompt('Enter your email') || '';
+    const contact = window.prompt('Enter your phone number') || '';
+    const collegeName = window.prompt('Enter your college name') || '';
+
+    const options = {
+      key,
+      amount: 149900,
+      currency: 'INR',
+      name: 'iManageWorks',
+      description: 'Annual Career Infrastructure Enrollment',
+      image: '/icon-512.png',
+      theme: { color: '#F4A024' },
+      prefill: { name, email, contact },
+      notes: { college_name: collegeName },
+      handler: async function (response) {
+        await fetch('/api/payment-success', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            payment_id: response.razorpay_payment_id,
+            name,
+            email,
+            contact,
+            college_name: collegeName
+          })
+        });
+      }
+    };
+
+    const razorpayCheckout = new Razorpay(options);
+    razorpayCheckout.open();
+  }
+
+  document.getElementById('enroll-now-button')?.addEventListener('click', openEnrollmentCheckout);
+</script>
 </body>
 </html>
